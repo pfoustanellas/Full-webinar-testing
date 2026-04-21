@@ -1,0 +1,11 @@
+[[redirects]]
+  from = "/*"
+  to = "/404/index.html"
+  status = 404
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"

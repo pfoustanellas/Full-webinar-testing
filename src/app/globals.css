@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: 255 255 255;
+  --bg-elevated: 250 250 250;
+  --bg-card: 244 244 245;
+  --fg-primary: 10 10 15;
+  --fg-secondary: 82 82 91;
+  --fg-muted: 113 113 122;
+  --border: 0 0 0;
+  --border-strong: 0 0 0;
+  --border-opacity: 0.08;
+  --border-strong-opacity: 0.16;
+}
+
+.dark {
+  --bg-base: 10 10 15;
+  --bg-elevated: 20 20 31;
+  --bg-card: 26 26 40;
+  --fg-primary: 250 250 250;
+  --fg-secondary: 161 161 170;
+  --fg-muted: 113 113 122;
+  --border: 255 255 255;
+  --border-strong: 255 255 255;
+  --border-opacity: 0.08;
+  --border-strong-opacity: 0.16;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+}
+
+body {
+  background-color: rgb(var(--bg-base));
+  color: rgb(var(--fg-primary));
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Soft border utility that respects the theme */
+.border-subtle {
+  border-color: rgb(var(--border) / var(--border-opacity));
+}
+.border-subtle-strong {
+  border-color: rgb(var(--border) / var(--border-strong-opacity));
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(124, 58, 237, 0.35);
+  color: inherit;
+}
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgb(var(--bg-base));
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(var(--bg-card));
+  border-radius: 6px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--bg-elevated));
+}
+
+/* Reveal-on-scroll primitive */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Utility: gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #f472b6 50%, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Utility: subtle grid background for hero sections */
+.bg-grid {
+  background-image: linear-gradient(rgb(var(--border) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--border) / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 20%, transparent 70%);
+}
+
+/* Focus ring */
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid rgb(124, 58, 237);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Remove default input appearance */
+input,
+textarea,
+select {
+  background-color: transparent;
+}
+
+/* Keep root overflow clean */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
